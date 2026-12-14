@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CONECTA — Marketplace Responsive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell" class="app-shell">
+    <!-- HEADER 30% AZUL OSCURO -->
+    <header class="app-header">
+      <div class="header-top">
+        <div class="brand-logo" aria-label="Logo Conecta">
+          <span class="logo-mark">C</span>
+          <span class="logo-text" id="header-title">CONECTA</span>
+        </div>
+
+        <!-- Controles Header S1 -->
+        <div id="header-controls-s1" class="header-controls">
+          <span class="header-badge">Profesional</span>
+        </div>
+
+        <!-- Controles Header S2: [A+] y [?] -->
+        <div id="header-controls-s2" class="header-controls hidden">
+          <button
+            type="button"
+            id="btn-font-toggle"
+            class="btn-header-action"
+            aria-pressed="false"
+            title="Agrandar letra"
+          >
+            A+
+          </button>
+          <button
+            type="button"
+            id="btn-senior-help"
+            class="btn-header-action"
+            aria-label="Ayuda para adulto mayor"
+            title="Ayuda"
+          >
+            ?
+          </button>
+        </div>
+
+        <!-- Controles Header S3: [📘 Guía] -->
+        <div id="header-controls-s3" class="header-controls hidden">
+          <button
+            type="button"
+            id="btn-seller-guide"
+            class="btn-header-action"
+          >
+            📘 Guía
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- CONTENIDO PRINCIPAL (60% BLANCO / SUPERFICIES CLARAS) -->
+    <main class="app-main">
+      <!-- ==================== PANTALLA 1: PROFESIONAL ==================== -->
+      <section id="screen-s1" class="screen active" aria-labelledby="tab-s1">
+        <!-- Buscador -->
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Buscar Laptop..."
+            aria-label="Buscar productos"
+          />
+        </div>
+
+        <!-- Chips de Filtro -->
+        <div class="filter-bar" role="group" aria-label="Filtros rápidos">
+          <button type="button" class="chip active" data-filter="precio-total" aria-pressed="true">
+            Precio total
+          </button>
+          <button type="button" class="chip" data-filter="hoy" aria-pressed="false">
+            Hoy
+          </button>
+          <button type="button" class="chip" data-filter="garantia" aria-pressed="false">
+            Garantía
+          </button>
+          <button type="button" id="restore-ai-btn" class="chip chip-ai-restore hidden">
+            + Activar IA
+          </button>
+        </div>
+
+        <!-- Alerta visual de estado de filtros e IA -->
+        <div id="s1-status-bar" class="inline-alert info" role="status" aria-live="polite">
+          Mostrando <strong>3 productos</strong> ordenados por costo total (envío incluido).
+        </div>
+
+        <!-- Tarjeta IA Recomendadora -->
+        <article id="ai-card" class="ai-card" aria-label="Recomendación de Inteligencia Artificial">
+          <div class="ai-card-header">
+            <div class="ai-title-group">
+              <span class="ai-pill">IA</span>
+              <h2 class="ai-title">Mejor opción recomendada</h2>
+            </div>
+            <button type="button" id="btn-disable-ai" class="btn-ai-close" title="Desactivar IA">
+              (X) Desactivar IA
+            </button>
+          </div>
+          <p class="ai-subtitle">
+            <strong>Laptop Pro 14"</strong> ofrece el mejor equilibrio entre precio cerrado, garantía de 12 meses y entrega hoy.
+          </p>
+          <div class="ai-actions">
+            <button type="button" id="btn-why-ai" class="btn-ai-why">
+              ¿Por qué?
+            </button>
+          </div>
+        </article>
+
+        <!-- Barra flotante de comparación (Máx 2) -->
+        <div id="compare-banner" class="compare-banner hidden" aria-live="polite">
+          <span id="compare-count-text">0/2 seleccionados para comparar</span>
+          <div class="compare-banner-actions">
+            <button type="button" id="btn-open-compare" class="btn-compare-view" disabled>
+              Ver comparativa
+            </button>
+            <button type="button" id="btn-clear-compare" class="btn-compare-clear" aria-label="Limpiar selección">
+              ✕
+            </button>
+          </div>
+        </div>
+
+        <!-- Lista de Tarjetas de Productos -->
+        <div id="product-list" class="product-list"></div>
+      </section>
+
+      <!-- ==================== PANTALLA 2: ADULTO MAYOR ==================== -->
+      <section id="screen-s2" class="screen" aria-labelledby="tab-s2">
+        <div class="senior-card">
+          <!-- Progreso: Paso 2 de 3: Pago -->
+          <div class="step-row">
+            <span class="step-label">Paso 2 de 3: <strong>Pago</strong></span>
+            <div class="step-blocks" aria-label="Progreso paso 2 de 3">
+              <span class="step-block filled"></span>
+              <span class="step-block filled"></span>
+              <span class="step-block filled"></span>
+              <span class="step-block"></span>
+              <span class="step-block"></span>
+              <span class="step-block"></span>
+            </div>
+          </div>
+
+          <!-- Texto grande: Total final -->
+          <div class="senior-total-box">
+            <p class="senior-total-text">
+              Total final: <strong>S/ 165</strong> <span>(sin extras)</span>
+            </p>
+          </div>
+
+          <!-- Bloque Asistente de Voz IA -->
+          <div class="voice-ai-box" aria-label="Asistente de Voz IA">
+            <div class="voice-header">
+              <span class="ai-pill">IA</span>
+              <span class="voice-label">Asistente de Voz IA</span>
+            </div>
+
+            <p id="voice-status-msg" class="inline-alert warning hidden" role="status" aria-live="polite">
+              🎙️ Escuchando tu dirección...
+            </p>
+
+            <p class="voice-quote" id="senior-address-display">"Av. Olivos 240"</p>
+
+            <!-- Editor inline de dirección -->
+            <div id="address-edit-box" class="address-edit-box hidden">
+              <label for="senior-address-input" class="sr-only">Editar dirección</label>
+              <input
+                type="text"
+                id="senior-address-input"
+                class="senior-address-input"
+                value="Av. Olivos 240"
+              />
+              <button type="button" id="btn-save-address" class="btn-outline-blue btn-sm">
+                Guardar
+              </button>
+            </div>
+
+            <div class="voice-actions">
+              <button type="button" id="btn-voice-speak" class="btn-outline-blue">
+                🎙️ Hablar
+              </button>
+              <button type="button" id="btn-voice-edit" class="btn-outline-blue">
+                ✏️ Corregir
+              </button>
+            </div>
+          </div>
+
+          <!-- Opciones de pago -->
+          <fieldset class="payment-fieldset" id="senior-payment-fieldset">
+            <legend>Elige pago:</legend>
+            <label class="radio-card">
+              <input type="radio" name="senior-pay" value="tarjeta" checked />
+              <span>Tarjeta •••• 1234</span>
+            </label>
+            <label class="radio-card">
+              <input type="radio" name="senior-pay" value="efectivo" />
+              <span>Pagar al recibir</span>
+            </label>
+          </fieldset>
+
+          <!-- Alerta visual de bloqueo de doble pago -->
+          <div id="senior-paid-alert" class="inline-alert success hidden" role="alert">
+            ✅ <strong>¡Pago recibido!</strong> Operación confirmada por <strong>S/ 165</strong>. Botón bloqueado para evitar cobros duplicados.
+          </div>
+
+          <!-- Botón [← Volver] y Botón Naranja [CONFIRMAR PAGO] -->
+          <div class="senior-footer-actions">
+            <button type="button" class="btn-outline-blue" data-nav-target="s1">
+              ← Volver
+            </button>
+            <button type="button" id="btn-senior-confirm" class="btn-orange">
+              CONFIRMAR PAGO
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== PANTALLA 3: EMPRENDEDOR ==================== -->
+      <section id="screen-s3" class="screen" aria-labelledby="tab-s3">
+        <!-- Alerta naranja: ⚠️ 2 Pedidos pendientes -->
+        <div id="seller-pending-alert" class="alert-banner-orange" role="status" aria-live="polite">
+          ⚠️ <strong>2 Pedidos pendientes</strong> por despachar
+        </div>
+
+        <!-- Pedido con botón naranja [Enviar] -->
+        <article class="seller-card">
+          <div class="seller-card-top">
+            <div>
+              <h3 class="seller-card-title">Pedido #104 - Cafetera</h3>
+              <p class="seller-status" id="order-status-text">
+                Estado: <strong>Por enviar</strong>
+              </p>
+            </div>
+            <button type="button" id="btn-send-order" class="btn-orange btn-sm">
+              Enviar
+            </button>
+          </div>
+        </article>
+
+        <!-- Control de Stock [-] y [+] (sin negativos) -->
+        <article class="seller-card">
+          <div class="seller-stock-row">
+            <h3 class="seller-card-title">Stock: Cafetera</h3>
+            <div class="stock-stepper" role="group" aria-label="Control de stock">
+              <button
+                type="button"
+                id="btn-stock-minus"
+                class="btn-stepper"
+                aria-label="Reducir stock"
+              >
+                -
+              </button>
+              <span id="stock-value" class="stock-count">3 unid.</span>
+              <button
+                type="button"
+                id="btn-stock-plus"
+                class="btn-stepper"
+                aria-label="Aumentar stock"
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <div id="stock-alert-msg" class="inline-alert info" role="status" aria-live="polite">
+            Inventario disponible: <strong>3 unidades</strong> listas para venta.
+          </div>
+        </article>
+
+        <!-- Bloque Copiloto IA con texto editable y botones [Editar] y [Publicar] -->
+        <article class="seller-card">
+          <div class="ai-title-group">
+            <span class="ai-pill">Copiloto IA</span>
+            <h3 class="seller-card-title">Texto de producto listo</h3>
+          </div>
+
+          <label for="seller-ai-copy" class="sr-only">Descripción generada por Copiloto IA</label>
+          <textarea
+            id="seller-ai-copy"
+            class="seller-copy-textarea"
+            rows="2"
+            readonly
+          >Cafetera 12 tazas, acero inoxidable</textarea>
+
+          <div id="seller-copy-alert" class="inline-alert info hidden" role="status" aria-live="polite"></div>
+
+          <div class="seller-copy-actions">
+            <button type="button" id="btn-edit-copy" class="btn-outline-blue">
+              Editar
+            </button>
+            <button type="button" id="btn-publish-copy" class="btn-orange">
+              Publicar
+            </button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- BARRA DE NAVEGACIÓN INFERIOR (3 PANTALLAS) -->
+    <nav class="bottom-nav" aria-label="Navegación principal entre pantallas">
+      <button type="button" id="tab-s1" class="nav-item active" data-screen="s1">
+        <span class="nav-icon">💼</span>
+        <span class="nav-label">S1. Profesional</span>
+      </button>
+      <button type="button" id="tab-s2" class="nav-item" data-screen="s2">
+        <span class="nav-icon">🤝</span>
+        <span class="nav-label">S2. Adulto mayor</span>
+      </button>
+      <button type="button" id="tab-s3" class="nav-item" data-screen="s3">
+        <span class="nav-icon">🏪</span>
+        <span class="nav-label">S3. Emprendedor</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL REUTILIZABLE -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Detalle</h3>
+        <button type="button" id="modal-close" class="modal-close" aria-label="Cerrar">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- TOAST DE ALERTA VISUAL -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
